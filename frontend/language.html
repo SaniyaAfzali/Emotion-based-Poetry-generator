@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Language</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-900 to-purple-700 h-screen flex flex-col justify-center items-center text-white">
+
+    <h1 class="text-4xl font-bold mb-6 animate-fade-in-up">Select Your Language</h1>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 animate-fade-in-up">
+        <!-- English -->
+        <div onclick="selectLanguage('English')" class="bg-white bg-opacity-10 backdrop-blur-lg p-8 rounded-lg flex flex-col items-center cursor-pointer shadow-lg border border-white border-opacity-20 transition-all duration-300 hover:bg-opacity-30 hover:scale-105 hover:shadow-xl animate-fade-in-up">
+            <span class="text-5xl bg-white bg-opacity-20 p-4 rounded-full"></span>
+            <p class="text-lg font-semibold mt-3">English</p>
+            <p class="text-2xl font-bold mt-1">Aa</p>
+        </div>
+
+        <!-- Hindi -->
+        <div onclick="selectLanguage('Hindi')" class="bg-white bg-opacity-10 backdrop-blur-lg p-8 rounded-lg flex flex-col items-center cursor-pointer shadow-lg border border-white border-opacity-20 transition-all duration-300 hover:bg-opacity-30 hover:scale-105 hover:shadow-xl animate-fade-in-up">
+            <span class="text-5xl bg-white bg-opacity-20 p-4 rounded-full"></span>
+            <p class="text-lg font-semibold mt-3">हिन्दी (Hindi)</p>
+            <p class="text-2xl font-bold mt-1">अ आ</p>
+        </div>
+
+        <!-- Urdu -->
+        <div onclick="selectLanguage('Urdu')" class="bg-white bg-opacity-10 backdrop-blur-lg p-8 rounded-lg flex flex-col items-center cursor-pointer shadow-lg border border-white border-opacity-20 transition-all duration-300 hover:bg-opacity-30 hover:scale-105 hover:shadow-xl animate-fade-in-up">
+            <span class="text-5xl bg-white bg-opacity-20 p-4 rounded-full"></span>
+            <p class="text-lg font-semibold mt-3">اردو (Urdu)</p>
+            <p class="text-2xl font-bold mt-1">الف ب</p>
+        </div>
+
+        <!-- Telugu -->
+        <div onclick="selectLanguage('Telugu')" class="bg-white bg-opacity-10 backdrop-blur-lg p-8 rounded-lg flex flex-col items-center cursor-pointer shadow-lg border border-white border-opacity-20 transition-all duration-300 hover:bg-opacity-30 hover:scale-105 hover:shadow-xl animate-fade-in-up">
+            <span class="text-5xl bg-white bg-opacity-20 p-4 rounded-full"></span>
+            <p class="text-lg font-semibold mt-3">తెలుగు (Telugu)</p>
+            <p class="text-2xl font-bold mt-1">అ ఆ</p>
+        </div>
+    </div>
+
+    <script>
+        function selectLanguage(language) {
+            const params = new URLSearchParams(window.location.search);
+            const inputType = params.get("inputType");
+            let emotion = null;
+            let userInputText = sessionStorage.getItem("userInputText") || "";
+    
+            if (inputType === "image") {
+                emotion = localStorage.getItem("detectedEmotion");
+                if (!emotion) {
+                    alert("Emotion not found! Please capture an image first.");
+                    window.location.href = "camera.html";
+                    return;
+                }
+            } else if (inputType === "text" || inputType === "speech") {
+                if (!userInputText) {
+                    alert("No text input found! Please enter text or speak first.");
+                    window.location.href = inputType === "text" ? "text-input.html" : "speech-input.html";
+                    return;
+                }
+                emotion = new URLSearchParams(window.location.search).get("emotion") || "neutral";
+            }
+    
+            window.location.href = `poetry.html?emotion=${encodeURIComponent(emotion)}&language=${encodeURIComponent(language)}&inputType=${inputType}&text=${encodeURIComponent(userInputText)}`;
+        }
+    </script>
+</body>
+</html>

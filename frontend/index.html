@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Based Ai Poetry Generator</title>
+    <style>
+@import url(https://fonts.googleapis.com/css2?family=Lato&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Open+Sans&display=swap);
+
+/*! tailwindcss v3.4.11 | MIT License | https://tailwindcss.com*/
+*,
+:after,
+:before {
+  border: 0 solid #e5e7eb;
+  box-sizing: border-box;
+}
+:after,
+:before {
+  --tw-content: "";
+}
+:host,
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  font-family:
+    Open Sans,
+    ui-sans-serif,
+    system-ui,
+    sans-serif,
+    Apple Color Emoji,
+    Segoe UI Emoji,
+    Segoe UI Symbol,
+    Noto Color Emoji;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  line-height: inherit;
+  margin: 0;
+}
+hr {
+  border-top-width: 1px;
+  color: inherit;
+  height: 0;
+}
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+b,
+strong {
+  font-weight: bolder;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    Courier New,
+    monospace;
+  font-feature-settings: normal;
+  font-size: 1em;
+  font-variation-settings: normal;
+}
+small {
+  font-size: 80%;
+}
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+table {
+  border-collapse: collapse;
+  border-color: inherit;
+  text-indent: 0;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-size: 100%;
+  font-variation-settings: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  margin: 0;
+  padding: 0;
+}
+button,
+select {
+  text-transform: none;
+}
+button,
+input:where([type="button"]),
+input:where([type="reset"]),
+input:where([type="submit"]) {
+  -webkit-appearance: button;
+  background-color: transparent;
+  background-image: none;
+}
+:-moz-focusring {
+  outline: auto;
+}
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+progress {
+  vertical-align: baseline;
+}
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+[type="search"] {
+  -webkit-appearance: textfield;
+  outline-offset: -2px;
+}
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  font: inherit;
+}
+summary {
+  display: list-item;
+}
+blockquote,
+dd,
+dl,
+figure,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+p,
+pre {
+  margin: 0;
+}
+fieldset {
+  margin: 0;
+}
+fieldset,
+legend {
+  padding: 0;
+}
+menu,
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+dialog {
+  padding: 0;
+}
+textarea {
+  resize: vertical;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+[role="button"],
+button {
+  cursor: pointer;
+}
+:disabled {
+  cursor: default;
+}
+audio,
+canvas,
+embed,
+iframe,
+img,
+object,
+svg,
+video {
+  display: block;
+  vertical-align: middle;
+}
+img,
+video {
+  height: auto;
+  max-width: 100%;
+}
+[hidden] {
+  display: none;
+}
+*,
+:after,
+:before {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x: ;
+  --tw-pan-y: ;
+  --tw-pinch-zoom: ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position: ;
+  --tw-gradient-via-position: ;
+  --tw-gradient-to-position: ;
+  --tw-ordinal: ;
+  --tw-slashed-zero: ;
+  --tw-numeric-figure: ;
+  --tw-numeric-spacing: ;
+  --tw-numeric-fraction: ;
+  --tw-ring-inset: ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgba(59, 130, 246, 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur: ;
+  --tw-brightness: ;
+  --tw-contrast: ;
+  --tw-grayscale: ;
+  --tw-hue-rotate: ;
+  --tw-invert: ;
+  --tw-saturate: ;
+  --tw-sepia: ;
+  --tw-drop-shadow: ;
+  --tw-backdrop-blur: ;
+  --tw-backdrop-brightness: ;
+  --tw-backdrop-contrast: ;
+  --tw-backdrop-grayscale: ;
+  --tw-backdrop-hue-rotate: ;
+  --tw-backdrop-invert: ;
+  --tw-backdrop-opacity: ;
+  --tw-backdrop-saturate: ;
+  --tw-backdrop-sepia: ;
+  --tw-contain-size: ;
+  --tw-contain-layout: ;
+  --tw-contain-paint: ;
+  --tw-contain-style: ;
+}
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x: ;
+  --tw-pan-y: ;
+  --tw-pinch-zoom: ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position: ;
+  --tw-gradient-via-position: ;
+  --tw-gradient-to-position: ;
+  --tw-ordinal: ;
+  --tw-slashed-zero: ;
+  --tw-numeric-figure: ;
+  --tw-numeric-spacing: ;
+  --tw-numeric-fraction: ;
+  --tw-ring-inset: ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgba(59, 130, 246, 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur: ;
+  --tw-brightness: ;
+  --tw-contrast: ;
+  --tw-grayscale: ;
+  --tw-hue-rotate: ;
+  --tw-invert: ;
+  --tw-saturate: ;
+  --tw-sepia: ;
+  --tw-drop-shadow: ;
+  --tw-backdrop-blur: ;
+  --tw-backdrop-brightness: ;
+  --tw-backdrop-contrast: ;
+  --tw-backdrop-grayscale: ;
+  --tw-backdrop-hue-rotate: ;
+  --tw-backdrop-invert: ;
+  --tw-backdrop-opacity: ;
+  --tw-backdrop-saturate: ;
+  --tw-backdrop-sepia: ;
+  --tw-contain-size: ;
+  --tw-contain-layout: ;
+  --tw-contain-paint: ;
+  --tw-contain-style: ;
+}
+#webcrumbs .absolute {
+  position: absolute;
+}
+#webcrumbs .relative {
+  position: relative;
+}
+#webcrumbs .bottom-20 {
+  bottom: 80px;
+}
+#webcrumbs .bottom-40 {
+  bottom: 160px;
+}
+#webcrumbs .left-0 {
+  left: 0;
+}
+#webcrumbs .left-1\/4 {
+  left: 25%;
+}
+#webcrumbs .right-10 {
+  right: 40px;
+}
+#webcrumbs .top-0 {
+  top: 0;
+}
+#webcrumbs .top-10 {
+  top: 40px;
+}
+#webcrumbs .-z-10 {
+  z-index: -10;
+}
+#webcrumbs .z-10 {
+  z-index: 10;
+}
+#webcrumbs .mb-2 {
+  margin-bottom: 8px;
+}
+#webcrumbs .mb-4 {
+  margin-bottom: 16px;
+}
+#webcrumbs .mb-6 {
+  margin-bottom: 24px;
+}
+#webcrumbs .mb-8 {
+  margin-bottom: 32px;
+}
+#webcrumbs .mt-10 {
+  margin-top: 40px;
+}
+#webcrumbs .mt-12 {
+  margin-top: 48px;
+}
+#webcrumbs .flex {
+  display: flex;
+}
+#webcrumbs .grid {
+  display: grid;
+}
+#webcrumbs .h-10 {
+  height: 40px;
+}
+#webcrumbs .h-16 {
+  height: 64px;
+}
+#webcrumbs .h-auto {
+  height: auto;
+}
+#webcrumbs .h-full {
+  height: 100%;
+}
+#webcrumbs .w-10 {
+  width: 40px;
+}
+#webcrumbs .w-16 {
+  width: 64px;
+}
+#webcrumbs .w-\[30\%\] {
+  width: 30%;
+}
+#webcrumbs .w-\[40\%\] {
+  width: 40%;
+}
+#webcrumbs .w-full {
+  width: 100%;
+}
+#webcrumbs .max-w-xl {
+  max-width: 36rem;
+}
+#webcrumbs .transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+#webcrumbs .animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+#webcrumbs .cursor-pointer {
+  cursor: pointer;
+}
+#webcrumbs .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+#webcrumbs .flex-row {
+  flex-direction: row;
+}
+#webcrumbs .flex-col {
+  flex-direction: column;
+}
+#webcrumbs .items-center {
+  align-items: center;
+}
+#webcrumbs .justify-center {
+  justify-content: center;
+}
+#webcrumbs .justify-between {
+  justify-content: space-between;
+}
+#webcrumbs .gap-4 {
+  gap: 16px;
+}
+#webcrumbs .gap-8 {
+  gap: 32px;
+}
+#webcrumbs :is(.space-x-2 > :not([hidden]) ~ :not([hidden])) {
+  --tw-space-x-reverse: 0;
+  margin-left: calc(8px * (1 - var(--tw-space-x-reverse)));
+  margin-right: calc(8px * var(--tw-space-x-reverse));
+}
+#webcrumbs :is(.space-x-6 > :not([hidden]) ~ :not([hidden])) {
+  --tw-space-x-reverse: 0;
+  margin-left: calc(24px * (1 - var(--tw-space-x-reverse)));
+  margin-right: calc(24px * var(--tw-space-x-reverse));
+}
+#webcrumbs :is(.space-y-4 > :not([hidden]) ~ :not([hidden])) {
+  --tw-space-y-reverse: 0;
+  margin-bottom: calc(16px * var(--tw-space-y-reverse));
+  margin-top: calc(16px * (1 - var(--tw-space-y-reverse)));
+}
+#webcrumbs .overflow-hidden {
+  overflow: hidden;
+}
+#webcrumbs .rounded-full {
+  border-radius: 9999px;
+}
+#webcrumbs .rounded-xl {
+  border-radius: 36px;
+}
+#webcrumbs .rounded-b-2xl {
+  border-bottom-left-radius: 48px;
+  border-bottom-right-radius: 48px;
+}
+#webcrumbs .rounded-t-3xl {
+  border-top-left-radius: 72px;
+  border-top-right-radius: 72px;
+}
+#webcrumbs .border {
+  border-width: 1px;
+}
+#webcrumbs .border-white\/20 {
+  border-color: hsla(0, 0%, 100%, 0.2);
+}
+#webcrumbs .border-white\/40 {
+  border-color: hsla(0, 0%, 100%, 0.4);
+}
+#webcrumbs .bg-white\/10 {
+  background-color: hsla(0, 0%, 100%, 0.1);
+}
+#webcrumbs .bg-white\/20 {
+  background-color: hsla(0, 0%, 100%, 0.2);
+}
+#webcrumbs .bg-white\/5 {
+  background-color: hsla(0, 0%, 100%, 0.05);
+}
+#webcrumbs .bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+}
+#webcrumbs .bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+#webcrumbs .bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+#webcrumbs .from-indigo-900 {
+  --tw-gradient-from: #312e81 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(49, 46, 129, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+#webcrumbs .from-pink-400 {
+  --tw-gradient-from: #f472b6 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(244, 114, 182, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+#webcrumbs .from-pink-500 {
+  --tw-gradient-from: #ec4899 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(236, 72, 153, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+#webcrumbs .via-purple-800 {
+  --tw-gradient-to: rgba(107, 33, 168, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from),
+    #6b21a8 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+#webcrumbs .to-pink-700 {
+  --tw-gradient-to: #be185d var(--tw-gradient-to-position);
+}
+#webcrumbs .to-purple-600 {
+  --tw-gradient-to: #9333ea var(--tw-gradient-to-position);
+}
+#webcrumbs .to-yellow-200 {
+  --tw-gradient-to: #fef08a var(--tw-gradient-to-position);
+}
+#webcrumbs .bg-clip-text {
+  background-clip: text;
+}
+#webcrumbs .object-contain {
+  object-fit: contain;
+}
+#webcrumbs .p-6 {
+  padding: 24px;
+}
+#webcrumbs .px-4 {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+#webcrumbs .px-8 {
+  padding-left: 32px;
+  padding-right: 32px;
+}
+#webcrumbs .py-12 {
+  padding-bottom: 48px;
+  padding-top: 48px;
+}
+#webcrumbs .py-16 {
+  padding-bottom: 64px;
+  padding-top: 64px;
+}
+#webcrumbs .py-3 {
+  padding-bottom: 12px;
+  padding-top: 12px;
+}
+#webcrumbs .py-4 {
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+#webcrumbs .text-center {
+  text-align: center;
+}
+#webcrumbs .font-sans {
+  font-family:
+    Open Sans,
+    ui-sans-serif,
+    system-ui,
+    sans-serif,
+    Apple Color Emoji,
+    Segoe UI Emoji,
+    Segoe UI Symbol,
+    Noto Color Emoji;
+}
+#webcrumbs .text-2xl {
+  font-size: 24px;
+  line-height: 31.200000000000003px;
+}
+#webcrumbs .text-4xl {
+  font-size: 36px;
+  line-height: 41.4px;
+}
+#webcrumbs .text-lg {
+  font-size: 18px;
+  line-height: 27px;
+}
+#webcrumbs .text-xl {
+  font-size: 20px;
+  line-height: 28px;
+}
+#webcrumbs .font-bold {
+  font-weight: 700;
+}
+#webcrumbs .leading-relaxed {
+  line-height: 1.625;
+}
+#webcrumbs .leading-tight {
+  line-height: 1.25;
+}
+#webcrumbs .tracking-wider {
+  letter-spacing: 0.05em;
+}
+#webcrumbs .text-transparent {
+  color: transparent;
+}
+#webcrumbs .text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}
+#webcrumbs .text-white\/80 {
+  color: hsla(0, 0%, 100%, 0.8);
+}
+#webcrumbs .text-white\/90 {
+  color: hsla(0, 0%, 100%, 0.9);
+}
+#webcrumbs .opacity-30 {
+  opacity: 0.3;
+}
+#webcrumbs .shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color),
+    0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+#webcrumbs .drop-shadow-lg {
+  --tw-drop-shadow: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04))
+    drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast)
+    var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate)
+    var(--tw-sepia) var(--tw-drop-shadow);
+}
+#webcrumbs .backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness)
+    var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale)
+    var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert)
+    var(--tw-backdrop-opacity) var(--tw-backdrop-saturate)
+    var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness)
+    var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale)
+    var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert)
+    var(--tw-backdrop-opacity) var(--tw-backdrop-saturate)
+    var(--tw-backdrop-sepia);
+}
+#webcrumbs .transition-all {
+  transition-duration: 0.15s;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+#webcrumbs .transition-transform {
+  transition-duration: 0.15s;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+#webcrumbs .duration-300 {
+  transition-duration: 0.3s;
+}
+#webcrumbs .duration-500 {
+  transition-duration: 0.5s;
+}
+#webcrumbs {
+  font-family: Open Sans !important;
+  font-size: 16px !important;
+}
+#webcrumbs .hover\:-translate-y-1:hover {
+  --tw-translate-y: -4px;
+}
+#webcrumbs .hover\:-translate-y-1:hover,
+#webcrumbs .hover\:rotate-2:hover {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+#webcrumbs .hover\:rotate-2:hover {
+  --tw-rotate: 2deg;
+}
+#webcrumbs .hover\:scale-105:hover {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+}
+#webcrumbs .hover\:scale-105:hover,
+#webcrumbs .hover\:transform:hover {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+#webcrumbs .hover\:bg-white\/30:hover {
+  background-color: hsla(0, 0%, 100%, 0.3);
+}
+#webcrumbs .hover\:from-pink-600:hover {
+  --tw-gradient-from: #db2777 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(219, 39, 119, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+#webcrumbs .hover\:to-purple-700:hover {
+  --tw-gradient-to: #7e22ce var(--tw-gradient-to-position);
+}
+#webcrumbs .hover\:text-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}
+@media (min-width: 640px) {
+  #webcrumbs .sm\:mb-12 {
+    margin-bottom: 48px;
+  }
+  #webcrumbs .sm\:w-auto {
+    width: auto;
+  }
+  #webcrumbs .sm\:flex-row {
+    flex-direction: row;
+  }
+  #webcrumbs .sm\:items-start {
+    align-items: flex-start;
+  }
+  #webcrumbs .sm\:justify-start {
+    justify-content: flex-start;
+  }
+  #webcrumbs .sm\:justify-between {
+    justify-content: space-between;
+  }
+  #webcrumbs :is(.sm\:space-x-4 > :not([hidden]) ~ :not([hidden])) {
+    --tw-space-x-reverse: 0;
+    margin-left: calc(16px * (1 - var(--tw-space-x-reverse)));
+    margin-right: calc(16px * var(--tw-space-x-reverse));
+  }
+  #webcrumbs :is(.sm\:space-y-0 > :not([hidden]) ~ :not([hidden])) {
+    --tw-space-y-reverse: 0;
+    margin-bottom: calc(0px * var(--tw-space-y-reverse));
+    margin-top: calc(0px * (1 - var(--tw-space-y-reverse)));
+  }
+  #webcrumbs .sm\:px-8 {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  #webcrumbs .sm\:py-16 {
+    padding-bottom: 64px;
+    padding-top: 64px;
+  }
+  #webcrumbs .sm\:py-6 {
+    padding-bottom: 24px;
+    padding-top: 24px;
+  }
+  #webcrumbs .sm\:text-left {
+    text-align: left;
+  }
+  #webcrumbs .sm\:text-3xl {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  #webcrumbs .sm\:text-5xl {
+    font-size: 48px;
+    line-height: 52.800000000000004px;
+  }
+}
+@media (min-width: 768px) {
+  #webcrumbs .md\:mt-0 {
+    margin-top: 0;
+  }
+  #webcrumbs .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #webcrumbs .md\:flex-row {
+    flex-direction: row;
+  }
+}
+
+      body {
+        margin:0;
+        padding: 0;
+        min-height:100vh;
+        font-family: 'Open Sans',sans-serif;
+        display :flex;
+        flex-direction: column;
+
+        background: linear-gradient(135deg, #ffffff, #d4d4d4);
+      }
+    </style>
+  </head>
+  <body>
+<div id="webcrumbs">
+  <div class=" bg-gradient-to-b from-indigo-900 via-purple-800 to-pink-700 font-sans"> 
+    <header class="py-4 sm:py-6 px-4 sm:px-8 flex flex-col sm:flex-row justify-center sm:justify-between items-center backdrop-blur-sm bg-white/10 rounded-b-2xl shadow-lg space-y-4 sm:space-y-0">
+       <div class="flex items-center space-x-2"> <svg class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> 
+        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z" fill="currentColor"></path>
+       </svg> <h1 class="text-2xl font-bold text-white tracking-wider hover:scale-105 transition-transform duration-300">EmotionVerse</h1> </div> 
+       <nav class="w-full sm:w-auto"> <ul class="flex justify-center sm:justify-start space-x-6 text-white/90"> 
+        <li class="hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-pointer">Home</li> 
+        <li class="hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-pointer">Gallery</li>
+         <li class="hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-pointer">About</li> 
+         <li class="hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-pointer">Contact</li> </ul>
+          </nav> </header> 
+          <main class="relative">
+             <div class="flex flex-col md:flex-row justify-between items-center py-16 px-8 relative">
+               <div class="max-w-xl z-10 text-center sm:text-left"> 
+                <h2 class="text-4xl sm:text-5xl font-bold leading-tight mb-6 text-white drop-shadow-lg">Express Your <span class="bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-yellow-200 animate-pulse">Emotions</span> 
+                  Through Poetry</h2> <p class="text-lg text-white/90 mb-8 leading-relaxed">Discover the power of words as they transform your feelings into beautiful verses. Our AI-powered poetry generator creates unique, emotion-based poems tailored just for you.</p>
+                   <div class="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 items-center sm:items-start"> <button onclick="redirectToIndex()" 
+                    class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300">
+                    Generate Your Poem
+                  </button>
+                     <button onClick = "redirectToLearnMore()" class="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white font-bold py-3 px-8 rounded-full border border-white/40 shadow-lg transform hover:scale-105 transition-all duration-300"> Learn More </button> </div> </div> 
+                     <div class="mt-12 md:mt-0 relative z-10 transform hover:rotate-2 transition-transform duration-500"> </div> </div> <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 opacity-30"> <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853" alt="Graffiti Flower Background" class="absolute w-[40%] h-auto top-10 left-0 object-contain"/> 
+                      <img src="https://images.unsplash.com/photo-1576153192621-7a3be10b356e" alt="Graffiti Flower Background" class="absolute w-[40%] h-auto bottom-20 right-10 object-contain"/> <img src="https://images.unsplash.com/photo-1554342597-bfd43725aeeb" alt="Graffiti Flower Background" class="absolute w-[30%] h-auto bottom-40 left-1/4 object-contain"/>  </div> </main>
+                       <section class="py-12 sm:py-16 px-4 sm:px-8 bg-white/5 backdrop-blur-sm rounded-t-3xl mt-10"> <h2 class="text-2xl sm:text-3xl font-bold text-center text-white mb-8 sm:mb-12">How It Works</h2> <div class="grid grid-cols-1 md:grid-cols-3 gap-8"> <div class="bg-white/10 p-6 rounded-xl border border-white/20 shadow-lg hover:transform hover:scale-105 transition-all duration-300 flex flex-col items-center sm:items-start text-center sm:text-left">
+                         <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4">1</div> <h3 class="text-xl font-bold text-white mb-2">Choose Your Input Style</h3> <p class="text-white/80">Select the input style that suits you (Speech,Text,Camera)</p> </div> <div class="bg-white/10 p-6 rounded-xl border border-white/20 shadow-lg hover:transform hover:scale-105 transition-all duration-300 flex flex-col items-center sm:items-start text-center sm:text-left">
+                           <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4">2</div> <h3 class="text-xl font-bold text-white mb-2">Select Your Language</h3> <p class="text-white/80">Pick a language which you are familiar with (English,Hindi,Urdu,Telugu)</p> </div> <div class="bg-white/10 p-6 rounded-xl border border-white/20 shadow-lg hover:transform hover:scale-105 transition-all duration-300 flex flex-col items-center sm:items-start text-center sm:text-left"> 
+                            <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4">3</div> <h3 class="text-xl font-bold text-white mb-2">Receive Your Poem</h3> <p class="text-white/80">Within seconds, get a beautiful poem that perfectly captures your feelings.</p> </div> </div>  </section> </div></div>
+
+  </body>
+  <script>
+      function redirectToIndex() {
+    window.location.href = "index1.html";  // Redirects to index.html
+  }
+
+  // Ensures the landing page does not use a cached version
+  window.onload = function () {
+    if (performance.navigation.type === 2) {
+      location.reload();  // Reloads the page when navigating back
+    }
+  };// Redirects to index.html
+  function redirectToLearnMore()
+  {
+    window.location.href = "learn-more.html";
+  }
+  window.onload = function(){
+    if(performance.navigation.type == 2)
+  {
+    location.reload();
+  }
+  };
+
+  </script>
+</html>

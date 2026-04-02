@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Input</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-900 to-purple-700 h-screen flex flex-col justify-center items-center text-white">
+
+    <h1 class="text-4xl font-bold mb-6 fade-in-up">Speak and Convert to Text</h1>
+
+    <div class="w-3/4 p-6 bg-white bg-opacity-10 rounded-lg text-center shadow-lg border border-white border-opacity-20 fade-in-up">
+        <p class="text-lg font-semibold mb-4">Click the mic and start speaking...</p>
+        
+        <button id="startSpeech" class="bg-white text-gray-800 font-semibold px-6 py-3 rounded-full shadow-lg transition-all duration-300 hover:bg-opacity-80 hover:scale-105 mb-4 fade-in-up">
+            🎤 Start Speaking
+        </button>
+
+        <p id="outputText" class="mt-6 text-lg font-semibold"></p>
+    </div>
+
+    <button id="nextPage" class="hidden mt-6 bg-green-500 text-white font-semibold px-6 py-3 rounded-full shadow-lg transition-all duration-300 hover:bg-green-600 fade-in-up">
+        Next: Select Language ➡️
+    </button>
+
+    <script>
+        const startSpeechBtn = document.getElementById("startSpeech");
+        const outputText = document.getElementById("outputText");
+        const nextPageBtn = document.getElementById("nextPage");
+    
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.continuous = false;
+    
+        startSpeechBtn.addEventListener("click", () => {
+            outputText.textContent = "Listening...";
+            recognition.start();
+        });
+    
+        recognition.onresult = (event) => {
+            const speechResult = event.results[0][0].transcript.toLowerCase(); // Convert to lowercase
+            outputText.textContent = `You said: "${speechResult}"`;
+    
+            // Save the text to sessionStorage
+            sessionStorage.setItem("userInputText", speechResult);
+    
+            // Emotion Extraction Logic
+            let emotion = "neutral"; // Default emotion
+    
+            const emotionKeywords = {
+                happy: ["happy", "joy", "excited", "glad", "cheerful", "delighted"],
+                sad: ["sad", "unhappy", "depressed", "crying", "miserable"],
+                angry: ["angry", "mad", "furious", "frustrated", "annoyed"],
+                surprised: ["surprised", "shocked", "amazed", "stunned"],
+                fearful: ["afraid", "scared", "fearful", "terrified", "nervous"],
+                neutral: ["okay", "fine", "neutral", "meh"]
+            };
+    
+            for (const [key, words] of Object.entries(emotionKeywords)) {
+                if (words.some(word => speechResult.includes(word))) {
+                    emotion = key;
+                    break; // Stop once a match is found
+                }
+            }
+    
+            console.log("Extracted Emotion:", emotion);
+    
+            nextPageBtn.classList.remove("hidden");
+    
+            // Store detected emotion
+            sessionStorage.setItem("detectedEmotion", emotion);
+        };
+    
+        recognition.onerror = (event) => {
+            outputText.textContent = "Error occurred. Please try again.";
+        };
+    
+        nextPageBtn.addEventListener("click", () => {
+            const userText = sessionStorage.getItem("userInputText") || "";
+            const emotion = sessionStorage.getItem("detectedEmotion") || "neutral"; // Get extracted emotion
+    
+            // Redirect with detected emotion and speech input
+            window.location.href = `language.html?emotion=${emotion}&inputType=speech&text=${encodeURIComponent(userText)}`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Poetry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&display=swap');
+
+        /* Background Particles (Elegant Sparkles) */
+        body {
+            background: linear-gradient(to bottom, #2a1b4a, #6b1fa7); /* Retained Your Background */
+            animation: fadeInUp 1.5s ease-out;
+            overflow: hidden;
+        }
+
+        /* Keyframe for the Particles */
+        @keyframes twinkling {
+            0% { opacity: 0.2; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-10px); }
+            100% { opacity: 0.2; transform: translateY(0px); }
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: twinkling 3s infinite ease-in-out alternate;
+        }
+
+        /* Poetry Container - Now a Luxurious Golden Scroll */
+        #poetry-container {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            line-height: 2.4;
+            padding: 50px;
+            max-width: 75%;
+            text-align: center;
+            color: #5a3e2b;
+            text-shadow: 1px 1px 8px rgba(255, 215, 0, 0.5);
+
+            /* Glowing Gold Edges */
+            background: linear-gradient(to bottom, #f9f3e4, #e8dcc3);
+            border-radius: 20px;
+            border: 6px solid transparent;
+            border-image: linear-gradient(45deg, #f7b500, #ffdf7e, #d4af37) 1;
+            box-shadow: 0px 0px 30px rgba(255, 223, 150, 0.6), inset 0px 0px 15px rgba(255, 215, 0, 0.3);
+
+            /* Elegant Entrance */
+            opacity: 0;
+            transform: scale(0.8);
+            animation: fadeInScroll 2s ease-out forwards;
+        }
+
+        /* Elegant Poetry Container Entrance */
+        @keyframes fadeInScroll {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Smooth Line Animation */
+        .line {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 2s ease-in, transform 2s ease-out;
+        }
+
+        /* Elegant Title */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 12px rgba(255, 215, 0, 0.7);
+            font-family: sans-serif; /* Retaining Your Original Title Font */
+            animation: fadeInUp 1.8s ease-out;
+        }
+
+        /* Title Entrance Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col justify-center items-center text-white relative">
+
+    <!-- Glowing Particles for an Elegant Effect -->
+    <script>
+        function createParticles(count) {
+            for (let i = 0; i < count; i++) {
+                let particle = document.createElement("div");
+                particle.classList.add("particle");
+                particle.style.left = Math.random() * 100 + "vw";
+                particle.style.top = Math.random() * 100 + "vh";
+                particle.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                document.body.appendChild(particle);
+            }
+        }
+        createParticles(50);
+    </script>
+
+    <h1 class="mb-6">Your AI-Generated Poem</h1>
+
+    <div id="emotion-display" class="text-2xl font-semibold mb-4"></div>
+
+    <div id="poetry-container">
+        Loading your poetry...
+    </div>
+
+    <script>
+        // Extract parameters from URL
+        const params = new URLSearchParams(window.location.search);
+        const emotion = params.get("emotion") || "neutral";
+        const language = params.get("language") || "English";
+        const text = params.get("text") || "";
+        const inputType = params.get("inputType") || "text";
+    
+        // Display extracted data (emotion and placeholder poetry)
+        document.getElementById("emotion-display").innerText = `Detected Emotion: ${emotion}`;
+    
+        // Fetch poetry from the backend using the emotion, language, and input type
+        async function fetchPoetry(emotion, language, inputType, text) {
+            try {
+                const response = await fetch('http://127.0.0.1:5000/generate_poetry_text', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ emotion: emotion, language: language, inputType: inputType, text: text })
+                });
+    
+                if (!response.ok) {
+                    throw new Error('Failed to fetch poetry');
+                }
+    
+                const data = await response.json();
+                console.log("Backend response:", data);
+    
+                if (data && data.poetry) {
+                    // Split poetry into lines
+                    const poetryLines = data.poetry.split('\n'); 
+                    const poetryContainer = document.getElementById("poetry-container");
+                    
+                    // Clear any previous content
+                    poetryContainer.innerHTML = '';
+                    const startDelay = 5000;
+
+                    // Display each line with delay
+                    poetryLines.forEach((line, index) => {
+                        const lineElement = document.createElement('div');
+                        lineElement.classList.add('line');
+                        lineElement.innerText = line;
+                        poetryContainer.appendChild(lineElement);
+                        
+                        // Delay the opacity transition for each line
+                        setTimeout(() => {
+                            lineElement.style.opacity = 1;
+                            lineElement.style.transform = "translateY(0)";
+                        }, startDelay + 2950 * index);
+                    });
+                } else {
+                    document.getElementById("poetry-container").innerText = "Oops! No poetry was generated.";
+                }
+            } catch (error) {
+                console.error('Error fetching poetry:', error);
+                document.getElementById("poetry-container").innerText = "Error fetching poetry. Please try again.";
+            }
+        }
+    
+        // Call function to fetch poetry
+        fetchPoetry(emotion, language, inputType, text);
+    </script>
+</body>
+</html>

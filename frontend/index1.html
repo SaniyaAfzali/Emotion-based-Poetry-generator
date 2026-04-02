@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Input Method</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-900 to-purple-700 h-screen flex flex-col justify-center items-center text-white animate-fade-in-up">
+    
+    <h1 class="text-4xl font-bold mb-10">Choose Your Preferred Input</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Speech Input -->
+        <div onclick="selectInputType('Speech')" class="bg-white bg-opacity-10 backdrop-blur-lg p-8 rounded-lg flex flex-col items-center cursor-pointer shadow-lg border border-white border-opacity-20 transition-all duration-300 hover:bg-opacity-30 hover:scale-105 hover:shadow-xl">
+            <span class="text-5xl bg-white bg-opacity-20 p-4 rounded-full">🎤</span>
+            <p class="text-lg font-semibold mt-3">Speech</p>
+        </div>
+        
+        <!-- Text Input -->
+        <div onclick="selectInputType('Text')" class="bg-white bg-opacity-10 backdrop-blur-lg p-8 rounded-lg flex flex-col items-center cursor-pointer shadow-lg border border-white border-opacity-20 transition-all duration-300 hover:bg-opacity-30 hover:scale-105 hover:shadow-xl">
+            <span class="text-5xl bg-white bg-opacity-20 p-4 rounded-full">⌨️</span>
+            <p class="text-lg font-semibold mt-3">Text</p>
+        </div>
+
+        <!-- Camera Input -->
+        <div onclick="selectInputType('Camera')" class="bg-white bg-opacity-10 backdrop-blur-lg p-8 rounded-lg flex flex-col items-center cursor-pointer shadow-lg border border-white border-opacity-20 transition-all duration-300 hover:bg-opacity-30 hover:scale-105 hover:shadow-xl">
+            <span class="text-5xl bg-white bg-opacity-20 p-4 rounded-full">📷</span>
+            <p class="text-lg font-semibold mt-3">Camera</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+

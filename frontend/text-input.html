@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Input</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-900 to-purple-700 h-screen flex flex-col justify-center items-center text-white">
+
+    <h1 class="text-4xl font-bold mb-6 fade-in-up">Enter Your Text</h1>
+
+    <div id="content" class="w-3/4 p-6 bg-white bg-opacity-10 rounded-lg text-center shadow-lg border border-white border-opacity-20 fade-in-up">
+        <textarea id="userText" rows="4" class="w-full p-4 mb-4 bg-white bg-opacity-50 text-black rounded-lg shadow-lg" placeholder="Type your text here..."></textarea>
+        
+        <button id="nextPage" class="bg-green-500 text-white font-semibold px-6 py-3 rounded-full shadow-lg transition-all duration-300 hover:bg-green-600">
+            Next: Select Language ➡️
+        </button>
+    </div>
+
+    <script>
+        const nextPageBtn = document.getElementById("nextPage");
+        const contentDiv = document.getElementById("content");
+    
+        nextPageBtn.addEventListener("click", () => {
+            const userText = document.getElementById("userText").value.toLowerCase(); // Convert to lowercase
+            let emotion = "neutral"; // Default emotion
+    
+            // Define keywords for each emotion
+            const emotionKeywords = {
+                happy: ["happy", "joy", "excited", "glad", "cheerful", "delighted"],
+                sad: ["sad", "unhappy", "depressed", "crying", "miserable"],
+                angry: ["angry", "mad", "furious", "frustrated", "annoyed"],
+                surprised: ["surprised", "shocked", "amazed", "stunned"],
+                fearful: ["afraid", "scared", "fearful", "terrified", "nervous"],
+                neutral: ["okay", "fine", "neutral", "meh"]
+            };
+    
+            // Loop through keywords to find a match
+            for (const [key, words] of Object.entries(emotionKeywords)) {
+                if (words.some(word => userText.includes(word))) {
+                    emotion = key;
+                    break; // Stop checking once we find a match
+                }
+            }
+    
+            console.log("Extracted Emotion:", emotion);
+            sessionStorage.setItem("userInputText", userText);
+    
+            // Add fade-out effect before redirecting
+            contentDiv.classList.add("fade-out");
+            setTimeout(() => {
+                window.location.href = `language.html?emotion=${emotion}&inputType=text&text=${encodeURIComponent(userText)}`;
+            }, 500); // Wait for the animation to complete before navigating
+        });
+    </script>
+</body>
+</html>
